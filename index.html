@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digtal Awareness | Smart Security</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; font-family: "Segoe UI", sans-serif; }
+    body { background-color: #0a192f; color: #e6f1ff; line-height: 1.6; }
+    header { background: #112240; padding: 20px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    nav { display: flex; justify-content: space-between; align-items: center; width: 90%; margin: auto; }
+    nav h1 { color: #64ffda; letter-spacing: 1px; }
+    nav ul { display: flex; list-style: none; }
+    nav ul li { margin-left: 25px; }
+    nav ul li a { color: #e6f1ff; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+    nav ul li a:hover { color: #64ffda; }
+    section { padding: 80px 10%; min-height: 80vh; }
+    .hero { text-align: center; padding-top: 100px; }
+    .hero h2 { font-size: 2.5em; color: #64ffda; }
+    .hero p { margin-top: 20px; color: #ccd6f6; font-size: 1.1em; max-width: 700px; margin-left: auto; margin-right: auto; }
+    .content { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; margin-top: 40px; }
+    .card { background: #112240; padding: 25px; border-radius: 12px; width: 320px; transition: 0.3s; box-shadow: 0 0 10px rgba(100, 255, 218, 0.1); }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 0 20px rgba(100, 255, 218, 0.3); }
+    .card h3 { color: #64ffda; margin-bottom: 15px; }
+    .card p { color: #ccd6f6; font-size: 0.95em; }
+    .tips ul { list-style: square; margin-top: 20px; margin-left: 25px; color: #a8b2d1; }
+    form { display: flex; flex-direction: column; width: 320px; margin: auto; gap: 12px; }
+    form input, form textarea { padding: 10px; border: none; border-radius: 6px; background: #233554; color: white; }
+    form button { background: #64ffda; border: none; padding: 10px; border-radius: 6px; font-weight: bold; color: #0a192f; cursor: pointer; transition: background 0.3s; }
+    form button:hover { background: #52e0c4; }
+    footer { text-align: center; background: #112240; padding: 20px; color: #8892b0; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>Digital Awareness</h1>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#data">Data Privacy</a></li>
+        <li><a href="#iot">Smart Security</a></li>
+        <li><a href="#tips">Tips</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <section id="home" class="hero">
+    <h2>Protect Your Data, Protect Your Future</h2>
+    <p>In today's digital era, sharing personal information seems normal — but oversharing can make you a target for identity theft and online attacks. Learn how to stay secure while staying connected.</p>
+  </section>
+  <section id="data">
+    <h2 style="text-align:center; color:#64ffda;">Dangers of Excessive Data Sharing</h2>
+    <div class="content">
+      <div class="card"><h3>Identity Theft</h3><p>Attackers can use your personal data to open bank accounts, commit fraud, or impersonate you online.</p></div>
+      <div class="card"><h3>Targeted Scams</h3><p>Oversharing on social media gives scammers clues about your life, making phishing and scams more believable.</p></div>
+      <div class="card"><h3>Data Misuse</h3><p>Apps and websites may sell or misuse your personal information without your knowledge.</p></div>
+    </div>
+  </section>
+  <section id="iot">
+    <h2 style="text-align:center; color:#64ffda;">Threats to Interconnected Smart Systems</h2>
+    <div class="content">
+      <div class="card"><h3>Network Breaches</h3><p>Insecure IoT devices can be hacked and used to infiltrate entire home or office networks.</p></div>
+      <div class="card"><h3>Data Leakage</h3><p>Smart devices often transmit unencrypted data, exposing personal habits and usage patterns.</p></div>
+      <div class="card"><h3>Remote Attacks</h3><p>Weak passwords or outdated firmware allow attackers to control devices remotely.</p></div>
+    </div>
+  </section>
+  <section id="tips" class="tips">
+    <h2 style="text-align:center; color:#64ffda;">Stay Safe Online</h2>
+    <ul>
+      <li>Share only necessary information online.</li>
+      <li>Use strong and unique passwords for each account.</li>
+      <li>Keep all smart devices updated regularly.</li>
+      <li>Enable two-factor authentication wherever possible.</li>
+      <li>Use encrypted networks and avoid public Wi-Fi for sensitive actions.</li>
+    </ul>
+  </section>
+  <section id="contact">
+    <h2 style="text-align:center; color:#64ffda;">Join the Awareness Movement</h2>
+    <form id="feedbackForm">
+      <input type="text" id="name" placeholder="Your Name (optional)">
+      <input type="email" id="email" placeholder="Your Email (optional)">
+      <textarea id="message" rows="4" placeholder="Your thoughts on digital privacy..."></textarea>
+      <button type="submit">Submit</button>
+    </form>
+    <p id="formStatus" style="text-align:center; margin-top:15px;"></p>
+  </section>
+  <footer>
+    <p>© 2025 Digital Awareness Initiative | Built for Cyber Safety Education</p>
+  </footer>
+  <script>
+    const form = document.getElementById('feedbackForm');
+    const status = document.getElementById('formStatus');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const message = document.getElementById('message').value;
+      const res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message })
+      });
+      const data = await res.json();
+      if (res.ok) { status.textContent = 'Thank you for supporting digital privacy awareness!'; form.reset(); }
+      else { status.textContent = data.error || 'Submission failed'; }
+    });
+  </script>
+</body>
+</html>
